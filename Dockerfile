@@ -25,7 +25,7 @@ ARG RUTORRENT_COMMIT=91f966a01bc35a25598ce7f024855625113b31d7
 ARG DUMPTORRENT_VERSION=v1.7.0
 ARG DUMPTORRENT_COMMIT=ddf988d3099637c93dc0247854ca711c0a2a0289
 # renovate: datasource=custom.unrar depName=unrar
-ARG UNRAR_VERSION=7.3.2
+ARG UNRAR_VERSION=7.3.3
 
 # renovate: datasource=docker depName=alpine versioning=docker
 ARG ALPINE_VERSION=3.24
