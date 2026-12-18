@@ -28,7 +28,7 @@ ARG DUMPTORRENT_COMMIT=ddf988d3099637c93dc0247854ca711c0a2a0289
 ARG UNRAR_VERSION=7.3.2
 
 # renovate: datasource=docker depName=alpine versioning=docker
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 FROM tianon/gosu:latest AS gosu
 
