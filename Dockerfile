@@ -4,8 +4,8 @@
 ARG CARES_VERSION=1.34.9
 ARG CARES_SHA256=9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f
 # renovate: datasource=custom.release-archive depName=curl/curl
-ARG CURL_VERSION=8.23.0
-ARG CURL_SHA256=e3de77cfa6367083c776a26647fc9f633b538c06c3baa73d931a252ac8f72b49
+ARG CURL_VERSION=8.24.0
+ARG CURL_SHA256=879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4
 
 # renovate: datasource=github-tags depName=rakshasa/libtorrent
 ARG LIBTORRENT_VERSION=v0.16.28
