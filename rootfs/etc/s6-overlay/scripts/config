@@ -283,8 +283,9 @@ cat > /var/www/rutorrent/conf/config.php <<EOL
 \$scgi_port = 0;
 \$scgi_host = "unix:///var/run/rtorrent/scgi.socket";
 
-// Same as upstream config: https://github.com/Novik/ruTorrent/blob/v5.3.7/conf/config.php#L48-L51
+// nginx serves XMLRPC on a dedicated port.
 \$XMLRPCMountPoint = "/RPC2";
+\$XMLRPCEndpointOwnURL = false;
 \$throttleMaxSpeed = 327625*1024; // Can't be greater than 327625*1024 due to limitation in libtorrent ResourceManager::set_max_upload_unchoked function.
 
 \$pathToExternals = array(
@@ -326,18 +327,14 @@ chown nobody:nogroup "/var/www/rutorrent/conf/config.php"
 
 # Symlinking ruTorrent config
 ln -sf /data/rutorrent/conf/users /var/www/rutorrent/conf/users
-if [ ! -f /data/rutorrent/conf/access.ini ]; then
-  echo "Symlinking ruTorrent access.ini file..."
-  mv /var/www/rutorrent/conf/access.ini /data/rutorrent/conf/access.ini
-  ln -sf /data/rutorrent/conf/access.ini /var/www/rutorrent/conf/access.ini
-fi
-chown rtorrent:rtorrent /data/rutorrent/conf/access.ini
-if [ ! -f /data/rutorrent/conf/plugins.ini ]; then
-  echo "Symlinking ruTorrent plugins.ini file..."
-  mv /var/www/rutorrent/conf/plugins.ini /data/rutorrent/conf/plugins.ini
-  ln -sf /data/rutorrent/conf/plugins.ini /var/www/rutorrent/conf/plugins.ini
-fi
-chown rtorrent:rtorrent /data/rutorrent/conf/plugins.ini
+for file in access.ini plugins.ini; do
+  if [ ! -f "/data/rutorrent/conf/$file" ]; then
+    mv "/var/www/rutorrent/conf/$file" "/data/rutorrent/conf/$file"
+  fi
+  echo "Symlinking ruTorrent $file file..."
+  ln -sf "/data/rutorrent/conf/$file" "/var/www/rutorrent/conf/$file"
+  chown rtorrent:rtorrent "/data/rutorrent/conf/$file"
+done
 
 # Remove ruTorrent core plugins
 if [ "$RU_REMOVE_CORE_PLUGINS" != "false" ]; then
