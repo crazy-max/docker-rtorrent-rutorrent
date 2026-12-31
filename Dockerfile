@@ -8,11 +8,11 @@ ARG CURL_VERSION=8.24.0
 ARG CURL_SHA256=879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4
 
 # renovate: datasource=github-tags depName=rakshasa/libtorrent
-ARG LIBTORRENT_VERSION=v0.16.29
-ARG LIBTORRENT_COMMIT=d23f5ef5d4b91c7592e16f9a72c13e7d537a9ca6
+ARG LIBTORRENT_VERSION=v0.16.33
+ARG LIBTORRENT_COMMIT=050777513bc3d91382a7f0bf9ddae8c330b63aa3
 # renovate: datasource=github-tags depName=rakshasa/rtorrent
-ARG RTORRENT_VERSION=v0.16.29
-ARG RTORRENT_COMMIT=d6161bc56fab64dd2a6e4e0a39bf9fa2741c9227
+ARG RTORRENT_VERSION=v0.16.33
+ARG RTORRENT_COMMIT=adcc91711545bcdabb8a38663fecfe4ded05426e
 
 # renovate: datasource=github-tags depName=pobrn/mktorrent
 ARG MKTORRENT_VERSION=v1.1
